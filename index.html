@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love Sheila Mae 💖</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Pacifico', cursive;
+        background-color: pink;
+        text-align: center;
+        padding: 50px 10px;
+        overflow-x: hidden;
+        position: relative;
+    }
+    .heart {
+        color: #ff6b81;
+        font-size: 2rem;
+        animation: heartbeat .5s infinite;
+    }
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+    }
+    .kitty-img {
+        max-width: 100px;
+        margin: 10px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transition: transform 0.3s;
+    }
+    .kitty-img:hover { transform: scale(1.1); }
+    .btn-love {
+        background-color: #ff6b81;
+        color: white;
+        font-weight: bold;
+    }
+    .btn-love:hover { transform: scale(1.1); }
+    .container-custom {
+        background: rgba(255, 182, 193, 0.9);
+        padding: 40px 10px;
+        border-radius: 25px;
+        max-width: 900px;
+        margin: auto;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Floating hearts on main page */
+    .floating-heart-main {
+        position: absolute;
+        font-size: 1.5rem;
+        color: #ff6b81;
+        animation: floatUp 5s linear infinite;
+        z-index: 0;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) scale(1); opacity: 1; }
+        50% { transform: translateY(50vh) scale(1.2); opacity: 0.8; }
+        100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Floating hearts inside modal */
+    .floating-heart-modal {
+        position: absolute;
+        font-size: 1.2rem;
+        animation: float 3s infinite;
+        color: #ff6b81;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        50% { transform: translateY(-20px) scale(1.2); opacity: 0.8; }
+        100% { transform: translateY(-40px) scale(1); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts on main page -->
+<div class="floating-heart-main" style="left:10%;">❤️</div>
+<div class="floating-heart-main" style="left:30%;">💖</div>
+<div class="floating-heart-main" style="left:50%;">💕</div>
+<div class="floating-heart-main" style="left:70%;">❤️</div>
+<div class="floating-heart-main" style="left:85%;">💖</div>
+
+<div class="container-custom">
+    <h1>Hi Sheila Mae Abelado! <span class="heart">❤️</span></h1>
+    <p>I made this for my one and only lalove💖</p>
+    <p><em>"You are my lalove, my happiness, my everything."</em></p>
+
+    <!-- 5 Images with captions -->
+    <div class="row justify-content-center">
+     <style>
+        /* Make the 2nd and 4th images same height */
+        .kitty-img-2-4 {
+            height: 150px; /* choose the height you want */
+            object-fit: cover; /* keeps the image aspect ratio and fills the height */
+        }
+        </style>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-2 col-4 d-flex flex-column align-items-center mb-3">
+                <img src="3.jpg" class="kitty-img img-fluid" alt="Jenjen 1">
+                <small>Beautiful Sheila</small>
+            </div>
+            <div class="col-lg-2 col-4 d-flex flex-column align-items-center mb-3">
+                <img src="1.jpg" class="kitty-img img-fluid" alt="Jenjen 3">
+                <small>Cutie Sheila</small>
+            </div>
+             <div class="col-lg-2 col-4 d-flex flex-column align-items-center mb-3">
+                <img src="5.jpg" class="kitty-img img-fluid" alt="Jenjen 5">
+                <small>Happy Sheila</small>
+            </div>
+            <div class="col-lg-2 col-4 d-flex flex-column align-items-center mb-3">
+                <img src="4.jpg" class="kitty-img img-fluid kitty-img-2-4" alt="Jenjen 4">
+                <small>Lalove Sheila</small>
+            </div>
+            <div class="col-lg-2 col-4 d-flex flex-column align-items-center mb-3">
+                <img src="2.jpg" class="kitty-img img-fluid kitty-img-2-4" alt="Jenjen 2">
+                <small>Angit Sheila</small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="mt-3">Every moment with you is a treasure, and I hope this makes you smile today!</p>
+
+    <!-- Button to Open Modal -->
+
+
+  <audio id="bgMusic" loop>
+    <source src="soft_spot.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<script>
+const music = document.getElementById('bgMusic');
+music.volume = 0.5;
+
+// Try to autoplay
+music.play().catch(() => {
+    console.log("Autoplay blocked. Click the button to play music.");
+});
+</script>
+
+<!-- Optional button for manual play -->
+<button onclick="music.play()" class="btn btn-love mt-3">Play Music 💖</button>
+    <button type="button" class="btn btn-love mt-3" data-bs-toggle="modal" data-bs-target="#loveModal">
+        Click Me!
+    </button>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="loveModal" tabindex="-1" aria-labelledby="loveModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center position-relative" style="background-color: pink; overflow: hidden;">
+      <!-- Floating Hearts inside Modal -->
+      <div class="floating-heart-modal" style="top:10px; left:20px;">❤️</div>
+      <div class="floating-heart-modal" style="top:30px; left:70%;">💕</div>
+      <div class="floating-heart-modal" style="top:50px; left:40%;">💖</div>
+
+      <div class="modal-header border-0">
+        <h5 class="modal-title w-100" id="loveModalLabel">💖 My Lalove 💖</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Sheila Mae, I love you forever and always! ❤️</p>
+        <p>Miskan angit-angit ka love ta ka lalove. 💕</p>
+
+         <div class="row justify-content-center gap-lg-5">
+             <div class="col-lg-2 col-4 d-flex flex-column align-items-center mb-3">
+                <img src="11.jpg" class="kitty-img img-fluid kitty-img-2-4" alt="Jenjen 4">
+                
+            </div>
+
+             <div class="col-lg-2 col-4 d-flex flex-column align-items-center mb-3">
+                <img src="22.jpg" class="kitty-img img-fluid kitty-img-2-4" alt="Jenjen 4">
+                
+            </div>
+
+              <div class="col-lg-2 col-4 d-flex flex-column align-items-center mb-3">
+                <img src="33.jpg" class="kitty-img img-fluid kitty-img-2-4" alt="Jenjen 4">
+                
+            </div>
+         </div>
+        <p>Thank you for being the most amazing part of my life. I treasure every moment with you! I will love you always.💕💕💕</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn btn-love" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
